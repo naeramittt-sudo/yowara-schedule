@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8247DB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Good day with Yowara">
+<title>Good day with Yowara</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6EFFC;--surface:#fff;--ink:#2A1740;--mute:#7A6591;--line:#E7D9F3;--accent:#8247DB;--on:#fff;--danger:#C73A3A;
+--work:#7E4BDB;--me:#E5509A;--health:#B83FC4;--study:#B83FC4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1128;--surface:#26183A;--ink:#F4EAFB;--mute:#B8A3CE;--line:#3A2A54;--accent:#B98CFF;--on:#1B1128;--danger:#FF7A7A;--work:#B98CFF;--me:#FF86BD;--health:#E079EE;--study:#E079EE;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1128;--surface:#26183A;--ink:#F4EAFB;--mute:#B8A3CE;--line:#3A2A54;--accent:#B98CFF;--on:#1B1128;--danger:#FF7A7A;--work:#B98CFF;--me:#FF86BD;--health:#E079EE;--study:#E079EE;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif;padding-bottom:110px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+header small{color:var(--mute);font-size:14px;display:block}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--accent);margin-bottom:6px}
+.brand svg{width:38px;height:38px;flex:none}
+h1{margin:0;font-size:26px;line-height:1.25;font-weight:700}
+.nav{display:flex;gap:6px;align-items:center}
+.nav button{border:1px solid var(--line);background:var(--surface);border-radius:10px;height:38px;min-width:38px;padding:0 12px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 14px;max-width:560px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.day span{font-size:12px;color:var(--mute)}
+.day b{font-size:18px;font-weight:600}
+.day i{width:5px;height:5px;border-radius:50%;background:transparent;margin-top:1px}
+.day.has i{background:var(--accent)}
+.day.today{border-color:var(--accent)}
+.day.sel{background:var(--accent);border-color:var(--accent)}
+.day.sel span,.day.sel b{color:var(--on)}
+.day.sel.has i{background:var(--on)}
+.sum{color:var(--mute);font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:10px;max-width:560px}
+.pb{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.pb i{display:block;height:100%;background:var(--me)}
+.ev{display:grid;grid-template-columns:52px 1fr;gap:10px;margin-bottom:10px}
+.t{text-align:right;padding-top:10px;font-weight:600;font-size:15px;line-height:1.3}
+.t em{display:block;font-style:normal;font-weight:400;font-size:13px;color:var(--mute)}
+.card{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 10px 10px 14px}
+.card .body{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0}
+.card .name{display:block;font-weight:600;overflow-wrap:anywhere}
+.card .meta{display:block;font-size:13px;color:var(--mute)}
+.card .warn{color:var(--danger)}
+.card.done .name{text-decoration:line-through;color:var(--mute)}
+.card.done{opacity:.75}
+.chk{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;font-size:17px;line-height:1;flex:none}
+.card.done .chk{background:var(--c);border-color:var(--c);color:var(--on)}
+:root{--shop:var(--health)}
+#flt{margin:0 0 12px}
+.sech{font-size:14px;color:var(--mute);margin:18px 0 8px;font-weight:600}
+#list{display:grid;gap:14px;align-items:start}
+.tbl{overflow-x:auto;border-radius:16px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;min-width:560px;table-layout:fixed}
+.tbl th,.tbl td{border:1px solid var(--line);vertical-align:top;padding:8px;text-align:left}
+.tbl thead th{border-top:4px solid var(--c);font-size:16px;font-weight:700}
+.tbl thead th span{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.tbl .tc{width:64px;font-size:14px;font-weight:600;color:var(--mute);background:var(--bg);text-align:center}
+.tbl thead .tc{border-top:4px solid var(--line)}
+.tbl .ev{grid-template-columns:1fr;gap:3px;margin-bottom:8px}
+.tbl td .ev:last-child{margin-bottom:0}
+.tbl .t{text-align:left;padding:0;font-size:12px;font-weight:500;color:var(--mute)}
+.tbl .t em{display:inline;margin-left:4px}
+.tbl .t em::before{content:"– "}
+.tbl .card{padding:8px 8px 8px 10px;background:var(--bg)}
+.tbl .chk{width:30px;height:30px}
+.tbl .dn td{background:var(--bg)}
+.tbl .dn .card{background:var(--surface)}
+.tbl .none{color:var(--mute)}
+.col{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:12px 12px 4px}
+.colh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.colh b{font-size:17px}
+.colh span{font-size:13px;color:var(--mute);background:var(--bg);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.col .card{background:var(--bg)}
+.col .empty{padding:20px 8px;margin-bottom:10px}
+.col .sech{margin:12px 0 8px}
+*{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+.nav button{height:44px;min-width:44px}
+.day{min-height:64px}
+.card{transition:opacity .2s}
+.chk{width:42px;height:42px;transition:background .15s,transform .15s}
+.chk:active{transform:scale(.88)}
+.add:active{transform:scale(.98)}
+dialog[open]{animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(32px);opacity:0}}
+#list.m{display:block}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin:0 -16px 10px;padding:0 16px}
+.tab{background:none;border:0;border-bottom:3px solid var(--line);padding:6px 4px;display:flex;flex-direction:column;align-items:center;font-size:14px;color:var(--mute);min-height:52px;justify-content:center}
+.tab b{font-weight:600;line-height:1.25}
+.tab span{font-size:12px}
+.tab.on{border-bottom-color:var(--c);color:var(--ink)}
+.panes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;margin:0 -16px;scrollbar-width:none}
+.panes::-webkit-scrollbar{display:none}
+.pane{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;padding:0 16px;min-height:50vh}
+@media (max-width:759px){#flt{display:none}}
+.empty{text-align:center;color:var(--mute);padding:40px 12px;border:1px dashed var(--line);border-radius:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%)}
+.add{display:block;width:100%;max-width:520px;margin:0 auto;height:52px;border:0;border-radius:16px;background:var(--accent);color:var(--on);font-weight:600;font-size:17px}
+dialog{border:0;padding:0;width:100%;max-width:520px;margin:auto auto 0;background:var(--surface);color:var(--ink);border-radius:22px 22px 0 0}
+dialog::backdrop{background:rgba(10,16,24,.55)}
+.sheet{padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+.sheet h2{margin:0;font-size:20px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=date],input[type=time]{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:6px;font-size:15px}
+.cats button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cats button.on{border-color:var(--c);background:var(--bg);font-weight:600}
+.err{color:var(--danger);font-size:14px;min-height:0;margin:0}
+.acts{display:flex;gap:8px}
+.acts button{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;font-weight:600}
+.acts .save{background:var(--accent);border-color:var(--accent);color:var(--on);flex:2}
+.acts .del{color:var(--danger);display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26 L12 6 L28 15 Z M54 26 L52 6 L36 15 Z" fill="#fff" stroke="#6B3FB8" stroke-width="3" stroke-linejoin="round"/><ellipse cx="32" cy="37" rx="25" ry="19" fill="#fff" stroke="#6B3FB8" stroke-width="3"/><circle cx="23" cy="36" r="2.6" fill="#3A1F66"/><circle cx="41" cy="36" r="2.6" fill="#3A1F66"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#F2B233"/><path d="M5 34 L15 36 M5 43 L15 41 M59 34 L49 36 M59 43 L49 41" stroke="#3A1F66" stroke-width="2" stroke-linecap="round"/><g fill="#F0529C" stroke="#fff" stroke-width="1.5"><path d="M48 13 L38 7 L38 19 Z M48 13 L58 7 L58 19 Z"/><circle cx="48" cy="13" r="3.5"/></g></svg><span>Good day with Yowara</span></div><small id="wd"></small><h1 id="dt"></h1></div>
+    <div class="nav">
+      <button id="prev" aria-label="สัปดาห์ก่อนหน้า">‹</button>
+      <button id="today">วันนี้</button>
+      <button id="next" aria-label="สัปดาห์ถัดไป">›</button>
+    </div>
+  </header>
+  <div class="week" id="week"></div>
+  <div class="cats" id="flt"></div>
+  <p class="sum" id="sum"></p>
+  <div id="list"></div>
+</div>
+<div class="bar"><button class="add" id="add">เพิ่มรายการ</button></div>
+
+<dialog id="dlg">
+  <div class="sheet">
+    <h2 id="dh">เพิ่มรายการ</h2>
+    <label>ชื่อรายการ<input type="text" id="f-title" maxlength="80" placeholder="เช่น ประชุมทีม ไปยิม"></label>
+    <label>วันที่<input type="date" id="f-date"></label>
+    <div class="row">
+      <label>เริ่ม<input type="time" id="f-start" value="09:00"></label>
+      <label>สิ้นสุด<input type="time" id="f-end" value="10:00"></label>
+    </div>
+    <div class="cats" id="cats"></div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="acts">
+      <button id="cancel">ยกเลิก</button>
+      <button class="del" id="del">ลบ</button>
+      <button class="save" id="save">บันทึก</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const CATS={work:'Suanplu Chorus',me:'ส่วนตัว',shop:'ร้าน Bad Conceptual'};
+const WD=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const SH=['อา','จ','อ','พ','พฤ','ศ','ส'];
+const MO=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const KEY='sched-v1';
+const $=id=>document.getElementById(id);
+const wide=()=>matchMedia('(min-width:760px)').matches;
+function load(){try{return(JSON.parse(localStorage.getItem(KEY))||[]).map(e=>({...e,cat:CATS[e.cat]?e.cat:'me'}))}catch(e){return []}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){}}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const shift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let events=load(),sel=ymd(new Date()),editing=null,cat='work',flt='all',pane=0;
+
+function overlaps(e,list){
+  const end=e.end||e.start;
+  return list.find(o=>o.id!==e.id&&o.start<(o.end||o.start)&&e.start<end&&o.start<end&&e.start<(o.end||o.start));
+}
+function drawFlt(){$('flt').innerHTML=[['all','ทั้งหมด'],...Object.entries(CATS)].map(([k,v])=>`<button type="button" data-f="${k}" style="--c:var(${k==='all'?'--accent':'--'+k})" class="${k===flt?'on':''}">${v}</button>`).join('')}
+function render(){
+  if(!wide())flt='all';
+  drawFlt();
+  const d=parse(sel),today=ymd(new Date());
+  $('wd').textContent='วัน'+WD[d.getDay()]+(sel===today?' (วันนี้)':'');
+  $('dt').textContent=d.getDate()+' '+MO[d.getMonth()]+' '+(d.getFullYear()+543);
+  const start=shift(sel,-d.getDay());
+  $('week').innerHTML=Array.from({length:7},(_,i)=>{
+    const s=shift(start,i),n=parse(s).getDate(),has=events.some(e=>e.date===s);
+    return `<button class="day${s===sel?' sel':''}${s===today?' today':''}${has?' has':''}" data-d="${s}" aria-label="${n} ${MO[parse(s).getMonth()]}"><span>${SH[i]}</span><b>${n}</b><i></i></button>`;
+  }).join('');
+  const list=events.filter(e=>e.date===sel&&(flt==='all'||e.cat===flt)).sort((a,b)=>a.start.localeCompare(b.start)||a.title.localeCompare(b.title));
+  const done=list.filter(e=>e.done).length;
+  $('sum').innerHTML=list.length?`<span>เสร็จสิ้น ${done} จาก ${list.length} รายการ</span><span class="pb"><i style="width:${Math.round(done/list.length*100)}%"></i></span>`:'';
+  const row=e=>{
+    const clash=overlaps(e,list);
+    return `<div class="ev"><div class="t">${e.start}${e.end?`<em>${e.end}</em>`:''}</div>
+    <div class="card${e.done?' done':''}" style="--c:var(--${e.cat})">
+      <button class="body" data-edit="${e.id}"><span class="name">${esc(e.title)}</span>
+      <span class="meta">${CATS[e.cat]}${clash?' <span class="warn">เวลาซ้อนกับรายการอื่น</span>':''}</span></button>
+      <button class="chk" data-done="${e.id}" aria-pressed="${!!e.done}" aria-label="ทำเสร็จแล้ว">${e.done?'✓':''}</button>
+    </div></div>`};
+  const sec=(t,a)=>a.length?`<h3 class="sech">${t} (${a.length})</h3>`+a.map(row).join(''):'';
+  if(!wide()){
+    const ps=Object.keys(CATS);
+    const tabs='<div class="tabs">'+ps.map((k,i)=>{const l=list.filter(e=>e.cat===k);return `<button class="tab${i===pane?' on':''}" data-p="${i}" style="--c:var(--${k})"><b>${CATS[k]}</b><span>${l.filter(e=>e.done).length}/${l.length}</span></button>`}).join('')+'</div>';
+    const panes='<div class="panes" id="panes">'+ps.map(k=>{
+      const l=list.filter(e=>e.cat===k),t=l.filter(e=>!e.done),d=l.filter(e=>e.done);
+      return '<section class="pane">'+(l.length?(t.length?t.map(row).join(''):'<div class="empty">ทำครบทุกอย่างแล้ว</div>')+(d.length?`<h3 class="sech">เสร็จสิ้น (${d.length})</h3>`+d.map(row).join(''):''):'<div class="empty">วันนี้ยังไม่มีรายการในกลุ่มนี้<br>กด “เพิ่มรายการ” เพื่อเริ่มจด</div>')+'</section>'}).join('')+'</div>';
+    $('list').className='m';$('list').innerHTML=tabs+panes;
+    const pn=$('panes');pn.style.scrollBehavior='auto';pn.scrollLeft=pane*pn.clientWidth;pn.style.scrollBehavior='';
+    return;
+  }
+  const ks=Object.keys(CATS).filter(k=>flt==='all'||k===flt);
+  const cell=(k,fn)=>list.filter(e=>e.cat===k&&fn(e)).map(row).join('');
+  const starts=[...new Set(list.filter(e=>!e.done).map(e=>e.start))];
+  let h='<div class="tbl"><table><thead><tr><th class="tc"></th>'+ks.map(k=>{const l=list.filter(e=>e.cat===k);return `<th style="--c:var(--${k})">${CATS[k]}<span>เสร็จ ${l.filter(e=>e.done).length}/${l.length}</span></th>`}).join('')+'</tr></thead><tbody>';
+  if(!list.length)h+=`<tr><td colspan="${ks.length+1}"><div class="empty">วันนี้ยังไม่มีรายการ<br>กด “เพิ่มรายการ” เพื่อจดรายการแรก</div></td></tr>`;
+  else{
+    h+=starts.map(s=>`<tr><th class="tc" scope="row">${s}</th>`+ks.map(k=>`<td>${cell(k,e=>!e.done&&e.start===s)}</td>`).join('')+'</tr>').join('');
+    h+='<tr class="dn"><th class="tc" scope="row">เสร็จสิ้น</th>'+ks.map(k=>`<td>${cell(k,e=>e.done)||'<span class="none">–</span>'}</td>`).join('')+'</tr>';
+  }
+  $('list').className='';
+  $('list').innerHTML=h+'</tbody></table></div>';
+}
+function drawCats(){
+  $('cats').innerHTML=Object.keys(CATS).map(k=>`<button type="button" data-cat="${k}" style="--c:var(--${k})" class="${k===cat?'on':''}">${CATS[k]}</button>`).join('');
+}
+function openSheet(id){
+  editing=id?events.find(e=>e.id===id):null;
+  $('dh').textContent=editing?'แก้ไขรายการ':'เพิ่มรายการ';
+  $('f-title').value=editing?editing.title:'';
+  $('f-date').value=editing?editing.date:sel;
+  $('f-start').value=editing?editing.start:'09:00';
+  $('f-end').value=editing?(editing.end||''):'10:00';
+  cat=editing?editing.cat:(!wide()?Object.keys(CATS)[pane]:flt==='all'?'work':flt);
+  $('err').textContent='';
+  $('del').style.display=editing?'block':'none';
+  drawCats();
+  $('dlg').showModal();
+  if(!editing)$('f-title').focus();
+}
+$('add').onclick=()=>openSheet();
+$('cancel').onclick=()=>$('dlg').close();
+$('cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;drawCats()}};
+$('save').onclick=()=>{
+  const title=$('f-title').value.trim(),date=$('f-date').value,st=$('f-start').value,en=$('f-end').value;
+  if(!title){$('err').textContent='ใส่ชื่อรายการก่อนบันทึก';$('f-title').focus();return}
+  if(!date||!st){$('err').textContent='เลือกวันที่และเวลาเริ่มก่อนบันทึก';return}
+  if(en&&en<=st){$('err').textContent='เวลาสิ้นสุดต้องหลังเวลาเริ่ม';return}
+  if(editing)Object.assign(editing,{title,date,start:st,end:en,cat});
+  else events.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),title,date,start:st,end:en,cat,done:false});
+  save();sel=date;pane=Object.keys(CATS).indexOf(cat);$('dlg').close();render();
+};
+$('del').onclick=()=>{events=events.filter(e=>e!==editing);save();$('dlg').close();render()};
+$('list').onclick=e=>{
+  const c=e.target.closest('[data-done]');
+  if(c){const ev=events.find(x=>x.id===c.dataset.done);ev.done=!ev.done;if(navigator.vibrate)navigator.vibrate(12);save();render();return}
+  const b=e.target.closest('[data-edit]');if(b)openSheet(b.dataset.edit);
+};
+$('flt').onclick=e=>{const b=e.target.closest('[data-f]');if(b){flt=b.dataset.f;render()}};
+$('week').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;render()}};
+$('prev').onclick=()=>{sel=shift(sel,-7);render()};
+$('next').onclick=()=>{sel=shift(sel,7);render()};
+$('today').onclick=()=>{sel=ymd(new Date());render()};
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const syncTabs=()=>document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===pane));
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pane=+b.dataset.p;const pn=$('panes');pn.scrollTo({left:pane*pn.clientWidth,behavior:'smooth'});syncTabs()}});
+$('list').addEventListener('scroll',e=>{if(e.target.id==='panes'){const i=Math.round(e.target.scrollLeft/e.target.clientWidth);if(i!==pane){pane=i;syncTabs()}}},true);
+let sx=0;
+$('week').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('week').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60){sel=shift(sel,dx<0?7:-7);render()}});
+matchMedia('(min-width:760px)').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
